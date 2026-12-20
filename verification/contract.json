@@ -1,0 +1,8 @@
+{
+  "scope": "模态对话框栈与焦点陷阱管理器，维护嵌套层级上限、保存原焦点目标并在关闭时恢复焦点。",
+  "domain": "当前栈深、最大嵌套深、原焦点索引与禁用开关共 48 组模态栈验证。",
+  "mutant": [
+    "    if stack.depth >= stack.max_depth {",
+    "    if stack.depth > stack.max_depth + 5 {"
+  ]
+}
