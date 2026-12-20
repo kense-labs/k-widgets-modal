@@ -1,7 +1,7 @@
 namespace widgets_modal;
 
 import std;
-import .internal.core;
+import .internal.widgets_modal_core;
 
 struct ModalStack {
     depth:       i64    = 0,
