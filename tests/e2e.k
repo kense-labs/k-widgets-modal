@@ -13,5 +13,12 @@ fn main() {
 
     assert(widgets_modal::close_modal(st) == 12 && st.trap_active);
     assert(widgets_modal::close_modal(st) == 7 && !st.trap_active);
+    assert(widgets_modal::modal_diagnostic(0) == "ok");
+    assert(widgets_modal::modal_diagnostic(1) == "invalid_modal_params");
+    assert(widgets_modal::modal_diagnostic(2) == "modal_stack_overflow");
+    assert(widgets_modal::modal_diagnostic(99) == "unknown_error");
+    var cov_sp_1 = widgets_modal::ModalStack { depth: 0, max_depth: 2, .. };
+    let cov_r_1 = widgets_modal::open_modal(cov_sp_1, -1);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
